@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Diagnostic Tests — Grammar, Reading, Essay & Email (GitHub Page)</title>
+  <style>
+    :root{--bg:#f7f9fc;--card:#fff;--accent:#0b5fff;--muted:#6b7280}
+    body{font-family:Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:var(--bg); color:#0f172a; margin:0;padding:24px}
+    .wrap{max-width:980px;margin:0 auto}
+    header{display:flex;align-items:center;gap:16px;margin-bottom:18px}
+    h1{font-size:20px;margin:0}
+    p.lead{margin:0;color:var(--muted)}
+    .grid{display:grid;grid-template-columns:1fr 360px;gap:18px;margin-top:18px}
+    .card{background:var(--card);padding:16px;border-radius:10px;box-shadow:0 6px 18px rgba(12,20,44,0.06)}
+    .section{margin-bottom:14px}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    .mcq{margin-bottom:10px}
+    .btn{display:inline-block;padding:8px 12px;border-radius:8px;background:var(--accent);color:#fff;text-decoration:none;border:none;cursor:pointer}
+    .muted{color:var(--muted);font-size:13px}
+    textarea{width:100%;min-height:150px;padding:10px;border-radius:8px;border:1px solid #e6eef8;font-size:14px}
+    input[type="text"], input[type="email"], select{width:100%;padding:8px;border-radius:8px;border:1px solid #e6eef8}
+    .result{padding:10px;border-radius:8px;background:#eef6ff;margin-top:10px}
+    .score{font-weight:700;color:var(--accent)}
+    .rubric{font-size:14px}
+    .small{font-size:13px;color:var(--muted)}
+    .question-num{font-weight:700;margin-bottom:6px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .export{margin-top:10px}
+    footer{margin-top:18px;color:var(--muted);font-size:13px}
+    @media (max-width:880px){.grid{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <noscript><div style="background:#fff4f4;border-left:4px solid #f43f5e;padding:10px;margin:12px;border-radius:6px">This page requires JavaScript to display interactive questions. Please enable JavaScript or open the file in a browser that allows scripts.</div></noscript>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Diagnostic Tests — Grammar, Reading, Essay & Email</h1>
+        <p class="lead">Single-file HTML you can push to GitHub Pages. Objective questions are auto-graded; writing tasks include rubrics and self-scoring helpers.</p>
+      </div>
+    </header>
+
+    <div class="grid">
+      <main class="card">
+
+        <!-- Grammar section -->
+        <section id="grammar" class="section">
+          <h2>1. Grammar (10 multiple-choice)</h2>
+          <p class="small">Pick the best answer. Click <strong>Grade Grammar</strong> when done.</p>
+          <div id="grammar-questions"></div>
+          <div style="margin-top:10px">
+            <button class="btn" id="grade-grammar">Grade Grammar</button>
+            <button class="btn" id="reset-grammar" style="background:#9aa6ff">Reset</button>
+            <div id="grammar-result" class="result" style="display:none"></div>
+          </div>
+        </section>
+
+        <!-- Reading section -->
+        <section id="reading" class="section">
+          <h2>2. Reading Comprehension</h2>
+          <p class="small">Read the short passage and answer the questions.</p>
+          <article class="card" style="background:#fbfdff">
+            <p id="passage">Maria has always loved small workshops. In the afternoons she would watch the mechanics tune engines and listen to the conversations about measurements, plans and delivery times. Over the years she learned to recognize parts by touch: bolt heads, fenders, and old gaskets. One day she decided to open a tiny parts stall next to the workshop; she labeled parts clearly and kept simple stock lists. The stall became useful for the mechanics and popular with neighbors because Maria would also repair small items for a fair price.</p>
+          </article>
+
+          <div id="reading-questions" style="margin-top:12px"></div>
+          <div style="margin-top:10px">
+            <button class="btn" id="grade-reading">Grade Reading</button>
+            <button class="btn" id="reset-reading" style="background:#9aa6ff">Reset</button>
+            <div id="reading-result" class="result" style="display:none"></div>
+          </div>
+        </section>
+
+        <!-- Essay section -->
+        <section id="essay" class="section">
+          <h2>3. Essay Writing (1 prompt)</h2>
+          <p class="small">Write a short essay (200–350 words). Use the rubric to self-score or get guided feedback.</p>
+          <label for="essay-text">Essay prompt: <span class="muted">"Describe a place where you feel most productive. Explain why and give examples."</span></label>
+          <textarea id="essay-text" placeholder="Write your essay here..."></textarea>
+          <div style="margin-top:10px" class="controls">
+            <button class="btn" id="analyze-essay">Analyze / Rubric Score</button>
+            <button class="btn" id="clear-essay" style="background:#9aa6ff">Clear</button>
+            <div class="small" style="align-self:center">Words: <span id="essay-words">0</span></div>
+          </div>
+          <div id="essay-feedback" class="result" style="display:none"></div>
+
+          <details style="margin-top:8px">
+            <summary class="small">Scoring Rubric (Suggested)</summary>
+            <div class="rubric">
+              <ol>
+                <li>Task Response (0–4): Addresses prompt, examples, length.</li>
+                <li>Organization & Cohesion (0–4): Clear intro, body, conclusion, logical flow.</li>
+                <li>Grammar & Accuracy (0–4): Range and control of grammar/lexis.</li>
+                <li>Vocabulary & Style (0–4): Appropriate word choice, register, variety.</li>
+              </ol>
+              <p class="small">Max 16 points. Tip: 12+ indicates strong intermediate+, 8–11 developing, &lt;8 needs work.</p>
+            </div>
+          </details>
+        </section>
+
+        <!-- Email section -->
+        <section id="email" class="section">
+          <h2>4. Email Writing</h2>
+          <p class="small">Write a professional email to request time off: include subject, greeting, reason, dates, and closing.</p>
+          <label>To</label>
+          <input type="email" id="email-to" placeholder="manager@example.com" />
+          <label style="margin-top:8px">Subject</label>
+          <input type="text" id="email-subject" placeholder="Request for leave (dates)" />
+          <label style="margin-top:8px">Message</label>
+          <textarea id="email-body" placeholder="Dear [Manager],\n\nI am writing to request...\n"></textarea>
+          <div style="margin-top:10px" class="controls">
+            <button class="btn" id="check-email">Check Email</button>
+            <button class="btn" id="clear-email" style="background:#9aa6ff">Clear</button>
+          </div>
+          <div id="email-result" class="result" style="display:none"></div>
+
+          <details style="margin-top:8px">
+            <summary class="small">Email Checklist</summary>
+            <ul class="small">
+              <li>Subject concise and clear</li>
+              <li>Polite greeting and closing</li>
+              <li>Dates clearly stated</li>
+              <li>Reason succinct and professional</li>
+              <li>Call to action / thanks</li>
+            </ul>
+          </details>
+        </section>
+
+      </main>
+
+      <aside class="card">
+        <h3>Controls & Export</h3>
+        <p class="small">Save or export learner responses for marking later.</p>
+        <div style="margin-top:8px">
+          <button class="btn" id="save-local">Save to browser (localStorage)</button>
+          <button class="btn" id="export-json" style="background:#1fc27b">Export JSON</button>
+          <button class="btn" id="import-json" style="background:#f59e0b">Import JSON</button>
+          <input type="file" id="import-file" style="display:none" accept="application/json" />
+        </div>
+
+        <hr style="margin:12px 0">
+        <h4>Quick Tips</h4>
+        <ul class="small">
+          <li>Use the rubric to give the essay a fair self-score.</li>
+          <li>Make the email short and specific — managers appreciate clarity.</li>
+          <li>For reading, answer from the text; avoid adding outside facts.</li>
+        </ul>
+        <hr style="margin:12px 0">
+        <div class="small">This page is designed to be dropped into a GitHub repository as <code>index.html</code> and published with GitHub Pages.</div>
+      </aside>
+    </div>
+
+    <footer>
+      <div class="small">Need customization (different questions, Filipino translations, printable PDF)? Tell me which sections to change.</div>
+    </footer>
+  </div>
+
+<script>
+// --- Questions data ---
+const grammarQ = [
+  {q: "Choose the correct sentence:", a:["She don't like coffee.","She doesn't like coffee.","She don't likes coffee.","She doesn't likes coffee."], correct:1},
+  {q: "Choose the correct verb form: 'By the time we arrived, they ___.'", a:["left","had left","have left","were leaving"], correct:1},
+  {q: "Pick the best preposition: 'He is good ___ solving problems.'", a:["in","at","on","for"], correct:1},
+  {q: "Choose the correct article: 'This is ___ useful tool.'", a:["an","a","the","no article"], correct:0},
+  {q: "Choose correct tense: 'I ___ here since 2010.'", a:["am living","have lived","have been living","lived"], correct:2},
+  {q: "Correct comparative: 'This test is ___ than the last.'", a:["more easy","easier","most easy","easiest"], correct:1},
+  {q: "Choose the correct passive: 'They will finish the work.' => 'The work ___.'", a:["is finished","will be finished","will finished","will have finished"], correct:1},
+  {q: "Choose the correct form: 'Neither of the options ___ acceptable.'", a:["are","is","were","be"], correct:1},
+  {q: "Which is correct?", a:["I wish I know the answer.","I wish I knew the answer.","I wish I will know the answer.","I wish I had knew the answer."], correct:1},
+  {q: "Choose the correct relative pronoun: 'The book ___ I borrowed is missing.'", a:["which","who","whom","where"], correct:0}
+];
+
+const readingQ = [
+  {q: "What did Maria decide to open?", a:["A small cafe","A parts stall","A repair workshop","A bookshop"], correct:1},
+  {q: "Why did the stall become popular?", a:["Because it sold cheap food","Because Maria repaired large machines","Because she labeled parts clearly and repaired small items fairly","Because it was open 24/7"], correct:2},
+  {q: "Maria recognized parts by what?", a:["Sight only","Touch","Smell","Hearing"], correct:1},
+  {q: "Who used her stall?", a:["Only the mechanics","Only neighbors","Mechanics and neighbors","No one"], correct:2},
+  {q: "Which is NOT mentioned as something she learned?", a:["Bolt heads","Fenders","Old gaskets","Electrical wiring"], correct:3}
+];
+
+// --- Render questions ---
+function renderMCQs(){
+  const container = document.getElementById('grammar-questions');
+  container.innerHTML = '';
+  grammarQ.forEach((item, idx)=>{
+    const div = document.createElement('div');
+    div.className = 'mcq';
+    let html = `<div class="question-num">Q${idx+1}. ${item.q}</div>`;
+    item.a.forEach((opt,i)=>{
+      const id = `g_${idx}_${i}`;
+      html += `<label style="display:block;margin-left:6px"><input type="radio" name="g_${idx}" id="${id}" value="${i}"> ${opt}</label>`;
+    });
+    div.innerHTML = html;
+    container.appendChild(div);
+  });
+}
+
+function renderReading(){
+  const container = document.getElementById('reading-questions');
+  container.innerHTML = '';
+  readingQ.forEach((item, idx)=>{
+    const div = document.createElement('div');
+    div.className = 'mcq';
+    let html = `<div class="question-num">R${idx+1}. ${item.q}</div>`;
+    item.a.forEach((opt,i)=>{
+      const id = `r_${idx}_${i}`;
+      html += `<label style="display:block;margin-left:6px"><input type="radio" name="r_${idx}" id="${id}" value="${i}"> ${opt}</label>`;
+    });
+    div.innerHTML = html;
+    container.appendChild(div);
+  });
+}
+
+// --- Grading ---
+function gradeMCQ(questions, prefix){
+  let score = 0; let total = questions.length; let missing = 0;
+  questions.forEach((q, idx)=>{
+    const selected = document.querySelector(`input[name="${prefix}_${idx}"]:checked`);
+    if(!selected){ missing++; return; }
+    const val = Number(selected.value);
+    if(val === q.correct) score++;
+  });
+  return {score, total, missing};
+}
+
+// --- Events ---
+document.addEventListener('DOMContentLoaded', ()=>{
+  renderMCQs(); renderReading();
+  // grammar grade
+  document.getElementById('grade-grammar').addEventListener('click', ()=>{
+    const res = gradeMCQ(grammarQ, 'g');
+    const out = document.getElementById('grammar-result');
+    out.style.display = 'block';
+    out.innerHTML = `<div class="score">${res.score} / ${res.total}</div><div class="small">${res.missing>0? res.missing+' unanswered question(s).' : 'All answered.'}</div>`;
+  });
+  document.getElementById('reset-grammar').addEventListener('click', ()=>{ document.querySelectorAll('#grammar-questions input').forEach(i=>i.checked=false); document.getElementById('grammar-result').style.display='none';});
+
+  // reading grade
+  document.getElementById('grade-reading').addEventListener('click', ()=>{
+    const res = gradeMCQ(readingQ, 'r');
+    const out = document.getElementById('reading-result');
+    out.style.display = 'block';
+    out.innerHTML = `<div class="score">${res.score} / ${res.total}</div><div class="small">${res.missing>0? res.missing+' unanswered question(s).' : 'All answered.'}</div>`;
+  });
+  document.getElementById('reset-reading').addEventListener('click', ()=>{ document.querySelectorAll('#reading-questions input').forEach(i=>i.checked=false); document.getElementById('reading-result').style.display='none';});
+
+  // essay word count & analyze
+  const essayArea = document.getElementById('essay-text');
+  const essayWords = document.getElementById('essay-words');
+  essayArea.addEventListener('input', ()=>{
+    const words = essayArea.value.trim().split(/\s+/).filter(Boolean).length;
+    essayWords.textContent = words;
+  });
+
+  document.getElementById('analyze-essay').addEventListener('click', ()=>{
+    const text = essayArea.value.trim();
+    const out = document.getElementById('essay-feedback');
+    if(!text){ out.style.display='block'; out.innerHTML = '<div class="small">Please write your essay before analyzing.</div>'; return; }
+    // very simple heuristic scoring
+    const words = text.split(/\s+/).filter(Boolean).length;
+    const sentences = text.split(/[.!?]+/).filter(Boolean).length;
+    const avgWordLen = text.replace(/\s+/g,'').length / (words||1);
+    const lexicalVariety = new Set(text.toLowerCase().match(/[a-z]+/g) || []).size / (words||1);
+
+    // heuristics to map to rubric 0-4
+    function scoreTask(){
+      if(words >= 200 && words <= 350) return 4;
+      if(words >= 150) return 3;
+      if(words >= 80) return 2;
+      return 1;
+    }
+    function scoreOrg(){ return sentences >= 3 ? 3 : (sentences>=2?2:1); }
+    function scoreGram(){ return avgWordLen > 4 ? 3 : 2; }
+    function scoreVocab(){ return lexicalVariety > 0.25 ? 3 : 2; }
+
+    const t = scoreTask(); const o = scoreOrg(); const g = scoreGram(); const v = scoreVocab();
+    const total = t+o+g+v;
+    out.style.display='block';
+    out.innerHTML = `<div><strong>Estimated rubric score:</strong> <span class="score">${total} / 16</span></div>
+                     <ul class="small">
+                       <li>Task Response: ${t} /4</li>
+                       <li>Organization: ${o} /4</li>
+                       <li>Grammar/Accuracy (heuristic): ${g} /4</li>
+                       <li>Vocabulary/Style (heuristic): ${v} /4</li>
+                     </ul>
+                     <div class="small">Hints: Keep paragraphs clear, include 1–2 examples, vary sentence length to improve score.</div>`;
+  });
+  document.getElementById('clear-essay').addEventListener('click', ()=>{ essayArea.value=''; essayWords.textContent='0'; document.getElementById('essay-feedback').style.display='none'; });
+
+  // email check
+  document.getElementById('check-email').addEventListener('click', ()=>{
+    const to = document.getElementById('email-to').value.trim();
+    const subj = document.getElementById('email-subject').value.trim();
+    const body = document.getElementById('email-body').value.trim();
+    const out = document.getElementById('email-result'); out.style.display='block';
+    const issues = [];
+    if(!to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) issues.push('Check recipient email address.');
+    if(!subj) issues.push('Add a clear subject.');
+    if(body.split(/\n+/).filter(Boolean).length < 2) issues.push('Add a full greeting and reason (at least two short paragraphs).');
+    if(!/\d{4}/.test(body) && !/\bfrom\b|\bto\b|\bstarting\b/i.test(body)) issues.push('State clear dates (e.g. May 2–6, 2025).');
+
+    out.innerHTML = `<div><strong>Checklist</strong></div>
+                     <ul class="small">${issues.length? issues.map(i=>`<li>${i}</li>`).join('') : '<li>Looks good — remember to be polite and concise.</li>'}</ul>`;
+  });
+  document.getElementById('clear-email').addEventListener('click', ()=>{ document.getElementById('email-to').value=''; document.getElementById('email-subject').value=''; document.getElementById('email-body').value=''; document.getElementById('email-result').style.display='none'; });
+
+  // save/export
+  function collectAll(){
+    return {
+      grammar: Array.from({length:grammarQ.length}).map((_,i)=>{ const sel = document.querySelector(`input[name=g_${i}]:checked`); return sel? Number(sel.value): null }),
+      reading: Array.from({length:readingQ.length}).map((_,i)=>{ const sel = document.querySelector(`input[name=r_${i}]:checked`); return sel? Number(sel.value): null }),
+      essay: document.getElementById('essay-text').value,
+      email: { to: document.getElementById('email-to').value, subject: document.getElementById('email-subject').value, body: document.getElementById('email-body').value },
+      timestamp: new Date().toISOString()
+    }
+  }
+
+  document.getElementById('save-local').addEventListener('click', ()=>{
+    const data = collectAll();
+    localStorage.setItem('diagnostic_saved', JSON.stringify(data));
+    alert('Saved to browser localStorage. Use Export to download a JSON file.');
+  });
+
+  document.getElementById('export-json').addEventListener('click', ()=>{
+    const data = collectAll();
+    const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = 'diagnostic_responses.json'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  });
+
+  document.getElementById('import-json').addEventListener('click', ()=>{ document.getElementById('import-file').click(); });
+  document.getElementById('import-file').addEventListener('change', (e)=>{
+    const file = e.target.files[0]; if(!file) return; const reader = new FileReader();
+    reader.onload = () => { try{ const obj = JSON.parse(reader.result); if(obj.grammar) obj.grammar.forEach((v,i)=>{ if(v!==null){ const el = document.querySelector(`input[name=g_${i}][value='${v}']`); if(el) el.checked=true; }}); if(obj.reading) obj.reading.forEach((v,i)=>{ if(v!==null){ const el = document.querySelector(`input[name=r_${i}][value='${v}']`); if(el) el.checked=true; }}); if(obj.essay) document.getElementById('essay-text').value = obj.essay; if(obj.email){ document.getElementById('email-to').value = obj.email.to||''; document.getElementById('email-subject').value = obj.email.subject||''; document.getElementById('email-body').value = obj.email.body||''; } alert('Imported responses.'); }catch(err){ alert('Invalid JSON file.'); }}; reader.readAsText(file);
+  });
+
+});
+</script>
+
+</body>
+</html>
